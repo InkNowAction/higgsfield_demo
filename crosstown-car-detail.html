@@ -285,6 +285,7 @@ html:not(.js) .site-nav a { min-height: 36px; padding: 0 8px; font-size: 0.9375r
   .shot--wide { grid-column: span 2; grid-row: span 2; }
   .shot--last { grid-column: span 2; }
   .shot img, .shot--wide img, .shot--last img { height: 100%; aspect-ratio: auto; }
+  .shot--last img { object-position: 50% 100%; }
   .cta__row { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-content: start; gap: 40px; }
   .site-foot__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
   .site-foot__note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
@@ -499,21 +500,26 @@ html:not(.js) .site-nav a { min-height: 36px; padding: 0 8px; font-size: 0.9375r
         <p class="eyebrow section-head__label"><span>04</span><span>Finish</span></p>
         <h2 id="finish-title" class="display h2" data-reveal="clip"><span class="clip-text">The look reviewers mention.</span></h2>
       </div>
+      <!-- Stock photos, free to use under the Pexels licence:
+           gallery-1 https://www.pexels.com/photo/sleek-lamborghini-parked-during-golden-hour-in-tampa-30806971
+           gallery-2 https://www.pexels.com/photo/closeup-of-black-car-with-rain-droplets-28921496
+           gallery-3 https://www.pexels.com/photo/sleek-car-with-sunset-reflection-34000330
+           gallery-4 https://www.pexels.com/photo/scenic-sunset-with-palm-trees-and-cars-33175907 -->
       <div class="mosaic">
         <figure class="shot shot--wide" data-reveal>
-          <img src="assets/finish-wide.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Black SUV with a glossy hood, parked under palm trees at sunset">
+          <img src="assets/gallery-1.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Black sports car with a glossy finish, parked at golden hour">
           <figcaption>Golden hour, freshly detailed</figcaption>
         </figure>
         <figure class="shot" data-reveal>
-          <img src="assets/finish-beads.webp" width="640" height="480" loading="lazy" decoding="async" alt="Water beads resting on a dark, polished hood">
+          <img src="assets/gallery-2.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Rain droplets beading on the dark paint of a car hood">
           <figcaption>Water beads</figcaption>
         </figure>
         <figure class="shot" data-reveal>
-          <img src="assets/finish-mirror.webp" width="640" height="480" loading="lazy" decoding="async" alt="Side mirror and palm trees reflected on a polished car">
+          <img src="assets/gallery-3.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Sunset and palm trees mirrored in freshly polished dark paint">
           <figcaption>Wet-look shine</figcaption>
         </figure>
         <figure class="shot shot--last" data-reveal>
-          <img src="assets/finish-sky.webp" width="1320" height="560" loading="lazy" decoding="async" alt="Sunset sky and palm trees above a freshly washed car">
+          <img src="assets/gallery-4.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Cars parked under palm trees at sunset">
           <figcaption>Palm-lined skyline</figcaption>
         </figure>
       </div>
