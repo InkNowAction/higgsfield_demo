@@ -101,7 +101,8 @@ async function measure(page) {
 const videoState = (page) => page.evaluate(() => {
   const v = document.querySelector('video');
   const toggle = document.querySelector('[data-video-toggle]');
-  return { paused: v.paused, ended: v.ended, loop: v.loop, currentTime: Number(v.currentTime.toFixed(2)), readyState: v.readyState, size: [v.videoWidth, v.videoHeight], error: v.error ? v.error.code : null, label: toggle ? toggle.getAttribute('aria-label') : null };
+  const shown = !v.parentElement.parentElement.classList.contains('hero__media--fade') || v.classList.contains('is-live');
+  return { paused: v.paused, ended: v.ended, loop: v.loop, shown, currentTime: Number(v.currentTime.toFixed(2)), readyState: v.readyState, size: [v.videoWidth, v.videoHeight], error: v.error ? v.error.code : null, label: toggle ? toggle.getAttribute('aria-label') : null };
 });
 
 async function runAxe(page) {
@@ -155,6 +156,8 @@ try {
           report.video.afterPlayClick = await videoState(page);
           await sleep(6000);
           report.video.afterLoop = await videoState(page);
+          await sleep(1500);
+          report.video.settled = await videoState(page);
         }
       }
     }
@@ -262,7 +265,7 @@ function summarize(r) {
   lines.push(typeof r.menu === 'string' ? `Menu: ${r.menu}` : `Menu: abre aria-expanded=${r.menu.openState.expanded}, foco en "${r.menu.openState.focusOn}", ancho ${r.menu.openState.left}-${r.menu.openState.right} de ${r.menu.openState.vw}px | Escape: aria-expanded=${r.menu.closedState.expanded}, foco vuelve=${r.menu.closedState.focusIsMenuBtn}`);
   lines.push(`Motion reducido: activado=${r.reduced.before.matches}, parallax=${r.reduced.after.parallaxTransform}, ocultos=${r.reduced.after.hiddenInFull}` + (r.reduced.videoBefore ? `, video pausado=${r.reduced.videoBefore.paused}` : ''));
   lines.push(r.video.autoplay
-    ? `Video: autoreproduce pausado=${r.video.autoplay.paused}, t=${r.video.autoplay.currentTime}s, ${r.video.autoplay.size.join('x')}, bucle=${r.video.autoplay.loop}, error=${r.video.autoplay.error} | pausa -> ${r.video.afterPauseClick?.paused} "${r.video.afterPauseClick?.label}" | play -> ${r.video.afterPlayClick?.paused} "${r.video.afterPlayClick?.label}" | tras 6s mas: t=${r.video.afterLoop?.currentTime}s terminado=${r.video.afterLoop?.ended} error=${r.video.afterLoop?.error}`
+    ? `Video: autoreproduce pausado=${r.video.autoplay.paused}, t=${r.video.autoplay.currentTime}s, ${r.video.autoplay.size.join('x')}, bucle=${r.video.autoplay.loop}, visible=${r.video.autoplay.shown}, error=${r.video.autoplay.error} | pausa -> ${r.video.afterPauseClick?.paused} "${r.video.afterPauseClick?.label}" | play -> ${r.video.afterPlayClick?.paused} "${r.video.afterPlayClick?.label}" | tras 6s mas: t=${r.video.afterLoop?.currentTime}s terminado=${r.video.afterLoop?.ended} visible=${r.video.afterLoop?.shown} error=${r.video.afterLoop?.error} | 1.5s despues: t=${r.video.settled?.currentTime}s visible=${r.video.settled?.shown} error=${r.video.settled?.error}`
     : 'Video: sin fuente (solo poster)');
   const links = r.viewports.find((v) => v.links)?.links || [];
   lines.push(`Enlaces: ${links.length} unicos, anclasRotas ${list(links.filter((l) => l.anchorExists === false).map((l) => l.href))}, _blank sin noopener ${list(links.filter((l) => l.target === '_blank' && !/noopener/.test(l.rel || '')).map((l) => l.href))}`);
